@@ -1,13 +1,11 @@
 import * as readlineSync from 'readline-sync';
 
-var rule3: string | boolean = true;
-var rule5: string | boolean = true;
-var rule7: string | boolean = true;
-var rule11: string | boolean = true;
-var rule13: string | boolean = true;
-var rule17: string | boolean = true;
-
-function printRule(i : number): string | number {
+export function printRule(i : number, rule3: string | boolean = true,
+                          rule5: string | boolean = true,
+                          rule7: string | boolean = true,
+                          rule11: string | boolean = true,
+                          rule13: string | boolean = true,
+                          rule17: string | boolean = true): string | number {
     let outs : string[] = [];
 
     if (i % 3 === 0 && rule3)
@@ -40,16 +38,17 @@ function printRule(i : number): string | number {
 
 // This is our main function
 function fizzbuzz(n : number): void {
+    var rule3 = readlineSync.keyInYN("Fizz rule for 3");
+    var rule5 = readlineSync.keyInYN("Buzz rule for 5");
+    var rule7 = readlineSync.keyInYN("Bang rule for 7");
+    var rule11 = readlineSync.keyInYN("Bong rule for 11");
+    var rule13 = readlineSync.keyInYN("Fezz rule for 13");
+    var rule17 = readlineSync.keyInYN("Reverse rule for 17");
+
     let i: number;
     for (i = 1; i <= n; i++) {
-        console.log(printRule(i));
+        console.log(printRule(i, rule3, rule5, rule7, rule11, rule13, rule17));
     }
 }
 
-rule3 = readlineSync.keyInYN("Fizz rule for 3")
-rule5 = readlineSync.keyInYN("Buzz rule for 5")
-rule7 = readlineSync.keyInYN("Bang rule for 7")
-rule11 = readlineSync.keyInYN("Bong rule for 11")
-rule13 = readlineSync.keyInYN("Fezz rule for 13")
-rule17 = readlineSync.keyInYN("Reverse rule for 17")
 fizzbuzz(readlineSync.questionInt("Number of steps: "));
