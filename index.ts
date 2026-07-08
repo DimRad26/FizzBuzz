@@ -1,8 +1,11 @@
+import * as readlineSync from 'readline-sync';
+
 // This is our main function
 function fizzbuzz(): void {
     console.log("Hello, World!");
+    let n: number = readlineSync.questionInt("Number of steps: ");
     let i: number;
-    for (i = 1; i <= 256; i++) {
+    for (i = 1; i <= n; i++) {
         let outs : string[] = [];
 
         if (i % 3 === 0)
