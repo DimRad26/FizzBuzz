@@ -2,22 +2,30 @@
 function fizzbuzz(): void {
     console.log("Hello, World!");
     let i: number;
-    for (i = 1; i <= 200; i++) {
+    for (i = 1; i <= 256; i++) {
         let outs : string[] = [];
-        if (i % 3 === 0 && i % 11 != 0)
+
+        if (i % 3 === 0)
             outs.push("Fizz");
-        if (i % 13 === 0)
-            outs.push("Fezz");
-
-        if (i % 11 === 0) {
-            console.log(outs + "Bong");
-            continue;
-        }
-
         if (i % 5 === 0)
             outs.push("Buzz");
         if (i % 7 === 0)
             outs.push("Bang");
+        if (i % 11 === 0)
+            outs = ["Bong"]
+
+        if (i % 13 === 0) {
+            outs.push("B");
+            for (let j = 0; j < outs.length; j++)
+                if (outs[j][0] === "B") {
+                    outs.splice(j, 0, "Fezz");
+                    break;
+                }
+            outs.pop();
+        }
+
+        if (i % 17 === 0)
+            outs.reverse();
 
         if (outs.length !== 0)
             console.log(outs.join(""));
