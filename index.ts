@@ -36,7 +36,6 @@ export function printRule(i : number, rule3: string | boolean = true,
         return i;
 }
 
-// This is our main function
 function fizzbuzz(n : number): void {
     var rule3 = readlineSync.keyInYN("Fizz rule for 3");
     var rule5 = readlineSync.keyInYN("Buzz rule for 5");

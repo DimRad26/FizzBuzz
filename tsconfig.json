@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "es2022",                 // JavaScript version to compile to
     "module": "nodenext",               // Module system
-    "types": ["jest", "node"],
+    "types": ["jest", "node"],          // necessary
     "strict": true,                     // Enable all strict type-checking options
     "esModuleInterop": true,            // Compatibility between CommonJS and ES Modules
     "skipLibCheck": true,               // Skip type checking of declaration files for performance
