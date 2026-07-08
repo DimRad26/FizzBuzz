@@ -3,6 +3,10 @@ function fizzbuzz(): void {
     console.log("Hello, World!");
     let i: number;
     for (i = 1; i <= 100; i++) {
+        if (i % 11 === 0) {
+            console.log("Bong");
+            continue;
+        }
         let str : string = "";
         if (i % 3 === 0)
             str += "Fizz";
