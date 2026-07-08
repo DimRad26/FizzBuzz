@@ -4,20 +4,28 @@ import * as readlineSync from 'readline-sync';
 function fizzbuzz(): void {
     console.log("Hello, World!");
     let n: number = readlineSync.questionInt("Number of steps: ");
+
+    var rule3 = readlineSync.keyInYN("Fizz rule for 3")
+    var rule5 = readlineSync.keyInYN("Buzz rule for 5")
+    var rule7 = readlineSync.keyInYN("Bang rule for 7")
+    var rule11 = readlineSync.keyInYN("Bong rule for 11")
+    var rule13 = readlineSync.keyInYN("Fezz rule for 13")
+    var rule17 = readlineSync.keyInYN("Reverse rule for 17")
+
     let i: number;
     for (i = 1; i <= n; i++) {
         let outs : string[] = [];
 
-        if (i % 3 === 0)
+        if (i % 3 === 0 && rule3)
             outs.push("Fizz");
-        if (i % 5 === 0)
+        if (i % 5 === 0 && rule5)
             outs.push("Buzz");
-        if (i % 7 === 0)
+        if (i % 7 === 0 && rule7)
             outs.push("Bang");
-        if (i % 11 === 0)
+        if (i % 11 === 0 && rule11)
             outs = ["Bong"]
 
-        if (i % 13 === 0) {
+        if (i % 13 === 0 && rule13) {
             outs.push("B");
             for (let j = 0; j < outs.length; j++)
                 if (outs[j][0] === "B") {
@@ -27,7 +35,7 @@ function fizzbuzz(): void {
             outs.pop();
         }
 
-        if (i % 17 === 0)
+        if (i % 17 === 0 && rule17)
             outs.reverse();
 
         if (outs.length !== 0)
