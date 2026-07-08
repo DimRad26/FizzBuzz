@@ -4,7 +4,8 @@
   "description": "FizzBuzz task for 3rd day of bootcamp",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "tsx index.ts"
   },
   "repository": {
     "type": "git",
@@ -21,7 +22,7 @@
   },
   "dependencies": {
     "@types/node": "^26.1.1",
-    "ts-node": "^10.9.2"
-  },
-  "start": "ts-node index.ts"
+    "ts-node": "^10.9.2",
+    "tsx": "^4.23.0"
+  }
 }
