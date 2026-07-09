@@ -44,23 +44,21 @@ outs = ["Bong"];
 ## Rule 13
 
 This one aims to search and insert into the list before the first word
-that starts with 'B' the word 'Fezz'. To do so the program uses ```outs.splice(j, 0, ''Fezz'');```
-to place the word at the right place. ```j``` is teh position, ```0``` the number of deleted items (0 because its a replace).
+that starts with 'B' the word 'Fezz'. To do so the program uses ```outs.splice(index, 0, ''Fezz'');```
+to place the word at the right place. ```index``` is the position of the first word that starts with 'B',
+fout by ```outs.findIndex(word => word.startsWith("B"))```, ```0``` the number of deleted items (0 because its a replace).
 <br><br>
 ***But wait, what if there is no word with 'B'?*** To make sure the program takes that
 into account and still runs as intended, we add a word that starts with 'B' at
 the end, and then we pop it so it acts as a ***B****ackup* and the word
 'Fezz' gets inserted.
 ```
-if (i % 13 === 0 && rule13) {
+    if (i % 13 === 0 && rule13) {
         outs.push("B");
-        for (let j = 0; j < outs.length; j++)
-            if (outs[j][0] === "B") {
-                outs.splice(j, 0, "Fezz");
-                break;
-            }
+        const index = outs.findIndex(word => word.startsWith("B"));
+        outs.splice(index, 0, "Fezz");
         outs.pop();
-    } 
+    }
 ```
 
 ## Rule 17

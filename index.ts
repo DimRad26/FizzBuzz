@@ -19,11 +19,8 @@ export function printRule(i : number, rule3: string | boolean = true,
 
     if (i % 13 === 0 && rule13) {
         outs.push("B");
-        for (let j = 0; j < outs.length; j++)
-            if (outs[j][0] === "B") {
-                outs.splice(j, 0, "Fezz");
-                break;
-            }
+        const index = outs.findIndex(word => word.startsWith("B"));
+        outs.splice(index, 0, "Fezz");
         outs.pop();
     }
 
